@@ -1,0 +1,27 @@
+SMART PARKING SYSTEM — PIN CONNECTIONS
+
+ESP32 D15  <- Entry IR sensor OUT
+ESP32 D4   <- Exit IR sensor OUT
+ESP32 D18  -> Servo signal (yellow)
+
+LCD 16x2 (4-bit mode):
+LCD pin 4  RS  -> ESP32 D23
+LCD pin 6  E   -> ESP32 D22
+LCD pin 11 D4  -> ESP32 D21
+LCD pin 12 D5  -> ESP32 D19
+LCD pin 13 D6  -> ESP32 TX2 / GPIO17
+LCD pin 14 D7  -> ESP32 RX2 / GPIO16
+LCD pin 3  VO  -> GND (contrast setting used in this build)
+LCD pin 5  RW  -> GND
+
+LCD pin 1 VSS -> GND
+LCD pin 2 VDD -> regulated +5V (if required by the module)
+LCD pin 15 A  -> backlight supply through an appropriate resistor,
+                 unless the LCD board already includes one
+LCD pin 16 K  -> GND
+
+IMPORTANT:
+- Join external 5V supply GND and ESP32 GND.
+- Never connect 5V to ESP32 GPIO pins or the 3V3 pin.
+- Verify your LCD module's voltage and backlight requirements.
+- Power the servo from a suitable regulated 5V supply, not from an ESP32 GPIO.
